@@ -4,6 +4,7 @@ import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { impressumBody, privacyBody } from "./legal.mjs";
 import { links, texts } from "./texts.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -92,6 +93,8 @@ ${col(f.join, [
 ${col(f.know, [
   [t.nav.manual, help],
   [f.concept, `${help}concept/01-overview/`],
+  [f.legal, "/impressum/"],
+  [f.privacy, "/datenschutz/"],
 ])}
 </div>
 </footer>`;
@@ -282,6 +285,18 @@ ${groups}
   });
 }
 
+// German pages with an English section: the German text is the binding one.
+function legalPage(path, title, body) {
+  const t = texts.de;
+  return page(t, {
+    path,
+    current: "",
+    title: `${title} · DomusVox`,
+    description: title,
+    body: `<section class="ba-site-band"><div class="ba-site-wrap site-legal">${body}</div></section>`,
+  });
+}
+
 function notFoundPage() {
   const t = texts.en;
   const n = t.notFound;
@@ -297,6 +312,8 @@ export function build(out = join(root, "site")) {
     files[join(t.root, "index.html")] = homePage(t);
     files[join(t.root, "demo", "index.html")] = demoPage(t);
   }
+  files["/impressum/index.html"] = legalPage("/impressum/", "Impressum", impressumBody());
+  files["/datenschutz/index.html"] = legalPage("/datenschutz/", "Datenschutz", privacyBody());
   files["/404.html"] = notFoundPage();
   for (const [path, html] of Object.entries(files)) {
     mkdirSync(dirname(join(out, path)), { recursive: true });

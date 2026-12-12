@@ -129,3 +129,22 @@
   margin: 6px 0 0;
   color: var(--ba-ink);
 }
+
+/* Impressum and privacy: plain reading text. */
+.site-legal {
+  max-width: 760px;
+}
+
+.site-legal h2 {
+  margin-top: 28px;
+}
+
+.site-legal a {
+  color: var(--ba-highlight);
+}
+
+.site-legal hr {
+  margin: 36px 0 8px;
+  border: 0;
+  border-top: 1px solid var(--ba-line);
+}
