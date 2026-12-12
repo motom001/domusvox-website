@@ -265,6 +265,9 @@ export const texts = {
       feature: "Feature",
       legend: { yes: "yes", partly: "partly", no: "no" },
       partlyHint: "partly, or only in some products",
+      img: "The fuse box of the made-up family house in DomusVox: 17 circuits, 3 RCDs, each labelled with its rooms",
+      caption:
+        "What a room planner does not know: the fuse box of the demo family house, with every circuit and its rooms.",
       note: "The left columns describe kinds of tools, not single products. Calculated values in DomusVox are rough planning aids, not a professional design; the app says so too.",
       teaserTitle: "More than a room planner",
       teaserLead:
@@ -794,6 +797,9 @@ export const texts = {
       feature: "Merkmal",
       legend: { yes: "ja", partly: "teilweise", no: "nein" },
       partlyHint: "teilweise oder nur bei manchen Produkten",
+      img: "Der Sicherungskasten des erfundenen Familienhauses in DomusVox: 17 Stromkreise, 3 FI-Schalter, jeder mit seinen Räumen beschriftet",
+      caption:
+        "Was ein Raumplaner nicht weiß: der Sicherungskasten des Muster-Familienhauses, mit jedem Stromkreis und seinen Räumen.",
       note: "Die linken Spalten beschreiben Arten von Werkzeugen, keine einzelnen Produkte. Rechenwerte in DomusVox sind grobe Planungshilfen, keine Fachplanung; so steht es auch in der App.",
       teaserTitle: "Mehr als ein Raumplaner",
       teaserLead:
