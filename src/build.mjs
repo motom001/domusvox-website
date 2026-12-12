@@ -35,6 +35,45 @@ const PREVIEWS = [
   "workshop-air_compressor",
 ];
 
+const SUBPAGES = ["demo", "compare"];
+const svg = (inner) =>
+  `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">${inner}</svg>`;
+const MARKS = {
+  yes: svg(
+    '<path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  ),
+  partly: svg(
+    '<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 2a6 6 0 0 0 0 12z" fill="currentColor"/>',
+  ),
+  no: svg('<path d="M4 8h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'),
+};
+
+/** One cell of the comparison: a mark with its word for screen readers, and a short note. */
+function mark(c, [value, note]) {
+  return `<td class="site-mark site-mark--${value}"><span class="site-mark__icon">${MARKS[value]}</span><span class="site-sr">${e(c.legend[value])}${note ? ":" : ""}</span>${note ? ` ${e(note)}` : ""}</td>`;
+}
+
+function compareTable(c, rows, { caption, id }) {
+  const head = `<thead><tr><th scope="col">${e(c.feature)}</th>${c.columns
+    .map(
+      ([name, what], i) =>
+        `<th scope="col"${i === 2 ? ' class="site-ours"' : ""}>${e(name)}<span>${e(what)}</span></th>`,
+    )
+    .join("")}</tr></thead>`;
+  // Each group is a tbody of its own, so its heading names the rows below it.
+  const body = rows
+    .map((row, i) =>
+      row.group !== undefined
+        ? `${i ? "</tbody><tbody>" : ""}<tr class="site-compare__group"><th scope="rowgroup" colspan="4">${e(row.group)}</th></tr>`
+        : `<tr><th scope="row">${e(row[0])}</th>${row
+            .slice(1)
+            .map((cell) => mark(c, cell))
+            .join("")}</tr>`,
+    )
+    .join("");
+  return `<div class="site-compare" role="region" aria-labelledby="${id}" tabindex="0"><table><caption class="site-sr" id="${id}">${e(caption)}</caption>${head}<tbody>${body}</tbody></table></div>`;
+}
+
 function img(name, alt, attrs = "") {
   return `<img src="/assets/img/${name}.webp" alt="${e(alt)}" loading="lazy" decoding="async" ${attrs}>`;
 }
@@ -43,6 +82,7 @@ function header(t, current, deep) {
   const nav = [
     ["features", `${t.root}#features`],
     ["demo", `${t.root}demo/`],
+    ["compare", `${t.root}compare/`],
     ["packages", t.registry],
     ["manual", t.help],
     ["source", SOURCE],
@@ -67,7 +107,7 @@ function header(t, current, deep) {
 
 function otherPath(t, page) {
   const o = texts[t.other];
-  return page === "demo" ? `${o.root}demo/` : o.root;
+  return SUBPAGES.includes(page) ? `${o.root}${page}/` : o.root;
 }
 
 function footer(t) {
@@ -102,7 +142,7 @@ ${col(f.know, [
 
 function page(t, { path, current, title, description, body, deep = false }) {
   const alt = texts[t.other];
-  const otherHref = SITE + (current === "demo" ? `${alt.root}demo/` : alt.root);
+  const otherHref = SITE + (SUBPAGES.includes(current) ? `${alt.root}${current}/` : alt.root);
   return `<!doctype html>
 <html lang="${t.lang}">
 <head>
@@ -194,6 +234,17 @@ ${img("house-at-night", h.nightAlt, 'width="768" height="608" fetchpriority="hig
 </div>
 </section>
 <div class="ba-site-wrap site-rows">${rows}</div>
+<section class="ba-site-band ba-site-band--surface" aria-labelledby="compare-title">
+<div class="ba-site-wrap ba-site-stack" style="gap: 24px">
+<div class="ba-site-stack" style="gap: 12px"><h2 class="ba-site-h2" id="compare-title">${e(t.compare.teaserTitle)}</h2><p class="ba-site-lead">${e(t.compare.teaserLead)}</p></div>
+${compareTable(
+  t.compare,
+  t.compare.teaser.map(([g, r]) => t.compare.groups[g][1][r]),
+  { caption: t.compare.teaserTitle, id: "compare-teaser" },
+)}
+<p style="margin: 0"><a class="site-more" href="${t.root}compare/">${e(t.compare.teaserCta)} ${ARROW}</a></p>
+</div>
+</section>
 <section class="ba-site-band ba-site-band--deep ba-site-on-deep" aria-labelledby="packages-title">
 <div class="ba-site-wrap ba-site-split">
 <div class="ba-site-stack"><h2 class="ba-site-h2" id="packages-title">${e(h.packagesTitle)}</h2><p class="ba-site-lead">${e(h.packagesLead)}</p><div class="ba-site-buttons"><a class="ba-site-button ba-site-button--primary" href="${t.registry}">${e(h.packagesCta)} ${ARROW}</a></div></div>
@@ -285,6 +336,24 @@ ${groups}
   });
 }
 
+function comparePage(t) {
+  const c = t.compare;
+  const rows = c.groups.flatMap(([group, list]) => [{ group }, ...list]);
+  const body = `<section class="ba-site-band"><div class="ba-site-wrap ba-site-stack" style="gap: 24px">
+<div class="ba-site-stack" style="gap: 12px"><h1 class="ba-site-title">${e(c.heading)}</h1><p class="ba-site-lead">${e(c.lead)}</p><p class="ba-site-muted site-legend">${["yes", "partly", "no"].map((v) => `<span class="site-mark site-mark--${v}"><span class="site-mark__icon">${MARKS[v]}</span>${e(v === "partly" ? c.partlyHint : c.legend[v])}</span>`).join("")}</p></div>
+${compareTable(c, rows, { caption: c.heading, id: "compare-all" })}
+<p class="ba-site-muted" style="margin: 0; max-width: 760px">${e(c.note)}</p>
+<div class="ba-site-buttons"><a class="ba-site-button ba-site-button--primary" href="${APP}/">${e(c.tryCta)} ${ARROW}</a><a class="ba-site-button" href="${t.root}demo/">${e(t.nav.demo)}</a></div>
+</div></section>`;
+  return page(t, {
+    path: `${t.root}compare/`,
+    current: "compare",
+    title: c.title,
+    description: c.description,
+    body,
+  });
+}
+
 // German pages with an English section: the German text is the binding one.
 function legalPage(path, title, body) {
   const t = texts.de;
@@ -311,6 +380,7 @@ export function build(out = join(root, "site")) {
   for (const t of Object.values(texts)) {
     files[join(t.root, "index.html")] = homePage(t);
     files[join(t.root, "demo", "index.html")] = demoPage(t);
+    files[join(t.root, "compare", "index.html")] = comparePage(t);
   }
   files["/impressum/index.html"] = legalPage("/impressum/", "Impressum", impressumBody());
   files["/datenschutz/index.html"] = legalPage("/datenschutz/", "Datenschutz", privacyBody());

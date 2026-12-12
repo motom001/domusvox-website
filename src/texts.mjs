@@ -22,6 +22,7 @@ export const texts = {
       demo: "Demo",
       packages: "Packages",
       manual: "Manual",
+      compare: "Compare",
       source: "Source code",
       label: "Main menu",
     },
@@ -250,6 +251,278 @@ export const texts = {
         "The demo shows only the demo house. For your home you install DomusVox with Docker in your home network. Your data does not leave it.",
       homeCta: "Install with Docker",
     },
+    compare: {
+      title: "DomusVox compared with room planners and smart home apps",
+      description:
+        "What a digital twin of your home adds to a room planner and to a smart home app: every supply, checks, simulations, control and views for everyone in the house.",
+      heading: "What DomusVox adds",
+      lead: "A room planner draws the house. A smart home app switches it. DomusVox knows what is inside the walls, checks it, simulates it and shows it to everyone in a way that fits them.",
+      columns: [
+        ["Room planner", "Floor plan and furniture, 2D and 3D"],
+        ["Room planner + smart home", "Floor plan as a surface for switches and sensors"],
+        ["DomusVox", "The digital twin: every supply, check, simulation, control and view"],
+      ],
+      feature: "Feature",
+      legend: { yes: "yes", partly: "partly", no: "no" },
+      partlyHint: "partly, or only in some products",
+      note: "The left columns describe kinds of tools, not single products. Calculated values in DomusVox are rough planning aids, not a professional design; the app says so too.",
+      teaserTitle: "More than a room planner",
+      teaserLead:
+        "Six of 33 points where DomusVox goes further than a room planner or a smart home app.",
+      teaserCta: "See the whole comparison",
+      tryCta: "Try it in the demo",
+      groups: [
+        [
+          "Floor plan and house",
+          [
+            [
+              "Floor plan in 2D and 3D",
+              ["yes", "draw and furnish"],
+              ["yes", "usually as a picture or simple plan"],
+              ["yes", "with openPlan3D, floors, roof and stairs"],
+            ],
+            [
+              "Sample floor plans",
+              ["partly", "rooms and furniture"],
+              ["partly", "rarely"],
+              [
+                "yes",
+                "every room reachable, with sockets, water, fuse box, router and access points",
+              ],
+            ],
+            [
+              "House from the address",
+              ["no"],
+              ["no"],
+              [
+                "yes",
+                "outline and setting from open data, or from your own answers without an address",
+              ],
+            ],
+            [
+              "Scan a room",
+              ["partly", "depends on the app"],
+              ["no"],
+              ["yes", "take over an iPhone scan or a laser survey"],
+            ],
+            [
+              "Exchange with architects and trades",
+              ["partly", "export as picture or PDF"],
+              ["no"],
+              ["yes", "IFC/IFCX to the standard, nothing dropped silently"],
+            ],
+          ],
+        ],
+        [
+          "Every supply",
+          [
+            [
+              "Electricity",
+              ["partly", "symbols for sockets and lights"],
+              ["partly", "single devices"],
+              ["yes", "fuse box, RCDs, circuits, phases, what hangs on what"],
+            ],
+            [
+              "Water and gas",
+              ["partly", "symbols"],
+              ["no"],
+              ["yes", "pipes, shut-off valves, meters, what hangs on which valve"],
+            ],
+            [
+              "Heating",
+              ["no"],
+              ["partly", "thermostats"],
+              ["yes", "heating loops, radiators, underfloor heating, manifolds"],
+            ],
+            [
+              "Network and Wi-Fi",
+              ["no"],
+              ["partly", "device list"],
+              [
+                "yes",
+                "router, access points, sockets, links, taken over from the router or controller",
+              ],
+            ],
+            [
+              "Service routes",
+              ["no"],
+              ["no"],
+              ["yes", "where cables and pipes run in walls and floors, before anyone drills"],
+            ],
+          ],
+        ],
+        [
+          "Checks",
+          [
+            [
+              "Plausible floor plan",
+              ["partly", "dimensions"],
+              ["no"],
+              ["yes", "no doors in corners, every room reachable, rooms fit the outline"],
+            ],
+            [
+              "Electrical rules",
+              ["no"],
+              ["no"],
+              [
+                "yes",
+                "RCD duty, bathroom, load, unbalance, selectivity, hints on surge and fire protection",
+              ],
+            ],
+            [
+              "Voltage drop and cable loss",
+              ["no"],
+              ["no"],
+              ["yes", "rough, per cable, as a planning aid"],
+            ],
+            [
+              "Heating",
+              ["no"],
+              ["no"],
+              [
+                "yes",
+                "rough hydraulic balancing, ready for a heat pump?, pressure loss of underfloor loops",
+              ],
+            ],
+            [
+              "Mould and damp",
+              ["no"],
+              ["partly", "humidity value"],
+              [
+                "yes",
+                "risk at cold outside walls and behind furniture, condensation inside the wall",
+              ],
+            ],
+          ],
+        ],
+        [
+          "Simulations",
+          [
+            [
+              "Wi-Fi coverage",
+              ["no"],
+              ["no"],
+              ["yes", "signal per room, walls included, with a better place suggested"],
+            ],
+            [
+              "Sun and daylight",
+              ["partly", "sun position in 3D"],
+              ["no"],
+              ["yes", "from location and time, no online service"],
+            ],
+            [
+              "Breaker off",
+              ["no"],
+              ["no"],
+              ["yes", "shows on the plan what goes dark before anyone flips the switch"],
+            ],
+            [
+              "Energy flow",
+              ["no"],
+              ["partly", "consumption figures"],
+              ["yes", "grid, solar and battery as moving lines in the wiring diagram"],
+            ],
+            [
+              "Air and room climate",
+              ["no"],
+              ["partly", "temperature and humidity"],
+              ["yes", 'air paths through open windows and doors, "air now" hint'],
+            ],
+          ],
+        ],
+        [
+          "Interaction with the house",
+          [
+            [
+              "States on the plan",
+              ["no"],
+              ["yes", "lights, windows, shutters"],
+              ["yes", "plus heating, network, power and water on the same plan"],
+            ],
+            ["Tap to switch on the plan", ["no"], ["yes"], ["yes"]],
+            [
+              "Notices that need action",
+              ["no"],
+              ["partly", "rules you build yourself"],
+              ["yes", "ready-made: window open when it rains, washing done, time to air"],
+            ],
+            [
+              "Leaving check",
+              ["no"],
+              ["partly"],
+              ["yes", "what is still open or on, in three seconds"],
+            ],
+            [
+              "Smart home systems",
+              ["no"],
+              ["partly", "usually one"],
+              ["yes", "Homey, Home Assistant, MQTT, Fritzbox, Omada, UniFi side by side"],
+            ],
+            [
+              "AI assistant",
+              ["no"],
+              ["partly"],
+              ["yes", "the house in everyday words for an AI of your choice"],
+            ],
+          ],
+        ],
+        [
+          "Views and controls",
+          [
+            [
+              "Views for different people",
+              ["no"],
+              ["partly", "one dashboard for all"],
+              ["yes", "resident, newcomer, tinkerer, child, guest, landlord, architect"],
+            ],
+            [
+              "Wall tablet",
+              ["no"],
+              ["partly"],
+              ["yes", "kiosk with a calm screen at night, managed remotely"],
+            ],
+            [
+              "Roles and rights",
+              ["no"],
+              ["partly"],
+              ["yes", "guests see nothing private, children change nothing important"],
+            ],
+            [
+              "Accessible",
+              ["partly"],
+              ["partly"],
+              ["yes", "screen reader, two channels (light and vibration), large text"],
+            ],
+            [
+              "House memory",
+              ["no"],
+              ["no"],
+              ["yes", "maintenance with intervals, manuals, warranties, emergency contacts"],
+            ],
+            [
+              "Letting",
+              ["no"],
+              ["no"],
+              ["yes", "flats, tenant changes without effort, maintenance proof"],
+            ],
+            [
+              "Language",
+              ["partly"],
+              ["partly"],
+              ["yes", "every screen complete in German and English"],
+            ],
+          ],
+        ],
+      ],
+      teaser: [
+        [1, 0],
+        [2, 1],
+        [3, 0],
+        [3, 2],
+        [4, 0],
+        [5, 0],
+      ],
+    },
     notFound: {
       title: "Page not found",
       text: "This page does not exist (any more).",
@@ -269,6 +542,7 @@ export const texts = {
       features: "Funktionen",
       demo: "Demo",
       packages: "Pakete",
+      compare: "Vergleich",
       manual: "Handbuch",
       source: "Quellcode",
       label: "Hauptmenü",
@@ -502,6 +776,278 @@ export const texts = {
       homeText:
         "Die Demo zeigt nur das Musterhaus. Für dein Zuhause installierst du DomusVox mit Docker in deinem Heimnetz. Deine Daten verlassen es nicht.",
       homeCta: "Installieren mit Docker",
+    },
+    compare: {
+      title: "DomusVox im Vergleich mit Raumplanern und Smart-Home-Apps",
+      description:
+        "Was ein digitaler Zwilling deines Hauses über einen Raumplaner und eine Smart-Home-App hinaus kann: alle Medien, Prüfungen, Simulationen, Bedienung und Sichten für alle im Haus.",
+      heading: "Was DomusVox mehr kann",
+      lead: "Ein Raumplaner zeichnet das Haus. Eine Smart-Home-App schaltet es. DomusVox weiß, was in den Wänden steckt, prüft es, simuliert es und zeigt es allen im Haus so, wie es zu ihnen passt.",
+      columns: [
+        ["Raumplaner", "Grundriss und Möbel, 2D und 3D"],
+        ["Raumplaner + Smart Home", "Grundriss als Oberfläche für Schalter und Sensoren"],
+        [
+          "DomusVox",
+          "Der digitale Zwilling: alle Medien, Prüfungen, Simulationen, Bedienung und Sichten",
+        ],
+      ],
+      feature: "Merkmal",
+      legend: { yes: "ja", partly: "teilweise", no: "nein" },
+      partlyHint: "teilweise oder nur bei manchen Produkten",
+      note: "Die linken Spalten beschreiben Arten von Werkzeugen, keine einzelnen Produkte. Rechenwerte in DomusVox sind grobe Planungshilfen, keine Fachplanung; so steht es auch in der App.",
+      teaserTitle: "Mehr als ein Raumplaner",
+      teaserLead:
+        "Sechs von 33 Punkten, an denen DomusVox weiter geht als ein Raumplaner oder eine Smart-Home-App.",
+      teaserCta: "Zum ganzen Vergleich",
+      tryCta: "In der Demo ausprobieren",
+      groups: [
+        [
+          "Grundriss und Haus",
+          [
+            [
+              "Grundriss in 2D und 3D",
+              ["yes", "zeichnen und einrichten"],
+              ["yes", "meist als Bild oder einfacher Plan"],
+              ["yes", "mit openPlan3D, Geschosse, Dach und Treppe"],
+            ],
+            [
+              "Beispiel-Grundrisse",
+              ["partly", "Räume und Möbel"],
+              ["partly", "selten"],
+              [
+                "yes",
+                "jeder Raum erreichbar, mit Steckdosen, Wasser, Sicherungskasten, Router und Access Points",
+              ],
+            ],
+            [
+              "Haus aus der Adresse",
+              ["no"],
+              ["no"],
+              ["yes", "Umriss und Lage aus offenen Daten, auch ohne Adresse aus eigenen Angaben"],
+            ],
+            [
+              "Raum scannen",
+              ["partly", "je nach App"],
+              ["no"],
+              ["yes", "iPhone-Scan und Laser-Aufmaß übernehmen"],
+            ],
+            [
+              "Austausch mit Architekt und Handwerk",
+              ["partly", "Export als Bild oder PDF"],
+              ["no"],
+              ["yes", "IFC/IFCX nach Standard, nichts geht stillschweigend verloren"],
+            ],
+          ],
+        ],
+        [
+          "Alle Medien",
+          [
+            [
+              "Strom",
+              ["partly", "Symbole für Steckdose und Licht"],
+              ["partly", "einzelne Geräte"],
+              ["yes", "Sicherungskasten, FI, Stromkreise, Phasen, was hängt woran"],
+            ],
+            [
+              "Wasser und Gas",
+              ["partly", "Symbole"],
+              ["no"],
+              ["yes", "Leitungen, Absperrventile, Zähler, was hängt an welchem Hahn"],
+            ],
+            [
+              "Heizung",
+              ["no"],
+              ["partly", "Thermostate"],
+              ["yes", "Heizkreise, Heizkörper, Fußbodenheizung, Verteiler"],
+            ],
+            [
+              "Netzwerk und WLAN",
+              ["no"],
+              ["partly", "Geräteliste"],
+              [
+                "yes",
+                "Router, Access Points, Dosen, Verbindungen, aus der Fritzbox oder dem Controller übernommen",
+              ],
+            ],
+            [
+              "Leitungswege",
+              ["no"],
+              ["no"],
+              ["yes", "wo Kabel und Rohre in Wand und Boden laufen, bevor jemand bohrt"],
+            ],
+          ],
+        ],
+        [
+          "Prüfungen",
+          [
+            [
+              "Grundriss plausibel",
+              ["partly", "Maße"],
+              ["no"],
+              ["yes", "Türen nicht in Ecken, jeder Raum erreichbar, Räume passen zum Umriss"],
+            ],
+            [
+              "Elektro-Regeln",
+              ["no"],
+              ["no"],
+              [
+                "yes",
+                "FI-Pflicht, Bad, Auslastung, Schieflast, Selektivität, Hinweise zu Überspannung und Brandschutz",
+              ],
+            ],
+            [
+              "Spannungsfall und Leitungsverlust",
+              ["no"],
+              ["no"],
+              ["yes", "grob je Leitung, als Planungshilfe"],
+            ],
+            [
+              "Heizung",
+              ["no"],
+              ["no"],
+              [
+                "yes",
+                "grober hydraulischer Abgleich, Wärmepumpe tauglich?, Druckverlust der Fußbodenheizung",
+              ],
+            ],
+            [
+              "Schimmel und Feuchte",
+              ["no"],
+              ["partly", "Feuchtewert"],
+              ["yes", "Risiko an kalten Außenwänden und hinter Möbeln, Tauwasser im Wandaufbau"],
+            ],
+          ],
+        ],
+        [
+          "Simulationen",
+          [
+            [
+              "WLAN-Abdeckung",
+              ["no"],
+              ["no"],
+              [
+                "yes",
+                "Signal je Raum, mit Wänden gerechnet, mit Vorschlag für einen besseren Platz",
+              ],
+            ],
+            [
+              "Sonne und Licht",
+              ["partly", "Sonnenstand in 3D"],
+              ["no"],
+              ["yes", "aus Standort und Uhrzeit, ohne Online-Dienst"],
+            ],
+            [
+              "Sicherung aus",
+              ["no"],
+              ["no"],
+              ["yes", "zeigt im Grundriss, was dunkel wird, bevor jemand den Schalter umlegt"],
+            ],
+            [
+              "Energiefluss",
+              ["no"],
+              ["partly", "Verbrauchszahlen"],
+              ["yes", "Netz, Solaranlage und Speicher als bewegte Linien im Schaltplan"],
+            ],
+            [
+              "Luft und Raumklima",
+              ["no"],
+              ["partly", "Temperatur und Feuchte"],
+              ["yes", "Luftwege durch offene Fenster und Türen, Hinweis „jetzt lüften“"],
+            ],
+          ],
+        ],
+        [
+          "Interaktion mit dem Haus",
+          [
+            [
+              "Zustände im Grundriss",
+              ["no"],
+              ["yes", "Licht, Fenster, Rollladen"],
+              ["yes", "dazu Heizung, Netzwerk, Strom und Wasser im selben Plan"],
+            ],
+            ["Schalten per Tippen im Grundriss", ["no"], ["yes"], ["yes"]],
+            [
+              "Hinweise mit Handlungsbedarf",
+              ["no"],
+              ["partly", "selbst gebaute Regeln"],
+              ["yes", "fertig: Fenster offen bei Regen, Waschmaschine fertig, Lüften"],
+            ],
+            [
+              "Prüfung beim Gehen",
+              ["no"],
+              ["partly"],
+              ["yes", "was noch offen oder an ist, in drei Sekunden"],
+            ],
+            [
+              "Smart-Home-Systeme",
+              ["no"],
+              ["partly", "meist eines"],
+              ["yes", "Homey, Home Assistant, MQTT, Fritzbox, Omada, UniFi nebeneinander"],
+            ],
+            [
+              "KI-Assistent",
+              ["no"],
+              ["partly"],
+              ["yes", "das Haus in Alltagssprache für eine KI nach Wahl"],
+            ],
+          ],
+        ],
+        [
+          "Sichten und Bedienung",
+          [
+            [
+              "Sichten für verschiedene Menschen",
+              ["no"],
+              ["partly", "ein Dashboard für alle"],
+              ["yes", "Bewohnerin, Einsteigerin, Bastler, Kind, Gast, Vermieter, Architekt"],
+            ],
+            [
+              "Wandtablet",
+              ["no"],
+              ["partly"],
+              ["yes", "Kiosk mit ruhigem Bildschirm bei Nacht, aus der Ferne verwaltet"],
+            ],
+            [
+              "Rollen und Rechte",
+              ["no"],
+              ["partly"],
+              ["yes", "Gast sieht nichts Privates, Kind ändert nichts Wichtiges"],
+            ],
+            [
+              "Barrierefrei",
+              ["partly"],
+              ["partly"],
+              ["yes", "Screenreader, zwei Kanäle (Licht und Vibration), große Schrift"],
+            ],
+            [
+              "Hausgedächtnis",
+              ["no"],
+              ["no"],
+              ["yes", "Wartung mit Intervall, Anleitungen, Garantien, Kontakte im Notfall"],
+            ],
+            [
+              "Vermietung",
+              ["no"],
+              ["no"],
+              ["yes", "Wohnungen, Mieterwechsel ohne Aufwand, Wartungsnachweis"],
+            ],
+            [
+              "Sprache",
+              ["partly"],
+              ["partly"],
+              ["yes", "jede Oberfläche vollständig auf Deutsch und Englisch"],
+            ],
+          ],
+        ],
+      ],
+      teaser: [
+        [1, 0],
+        [2, 1],
+        [3, 0],
+        [3, 2],
+        [4, 0],
+        [5, 0],
+      ],
     },
     notFound: {
       title: "Seite nicht gefunden",

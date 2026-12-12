@@ -71,3 +71,17 @@ test("Impressum and privacy notice exist, are linked from every page and use dom
     assert.match(html[p], /§ 5 Digitale-Dienste-Gesetz|Art\. 6 Abs\. 1/, p);
   }
 });
+
+test("the comparison lists every feature in both languages, the start page a short version", () => {
+  for (const [p, lang] of [
+    ["/compare/index.html", "en"],
+    ["/de/compare/index.html", "de"],
+  ]) {
+    assert.ok(pages.includes(p), p);
+    assert.equal(html[p].match(/<th scope="row">/g)?.length, 33, `${p}: 33 features`);
+    assert.equal(html[p].match(/<th scope="rowgroup"/g)?.length, 6, `${p}: 6 groups`);
+    assert.match(html[p], new RegExp(`<html lang="${lang}">`));
+  }
+  assert.equal(html["/index.html"].match(/<th scope="row">/g)?.length, 6);
+  assert.match(html["/de/index.html"], /href="\/de\/compare\/"/);
+});
