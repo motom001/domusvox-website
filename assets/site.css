@@ -272,3 +272,12 @@
   gap: 6px 20px;
   margin: 0;
 }
+
+.site-compare-shot {
+  margin: 0;
+}
+
+.site-compare-shot figcaption {
+  margin-top: 10px;
+  font-size: 0.875rem;
+}

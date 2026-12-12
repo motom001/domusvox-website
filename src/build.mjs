@@ -341,6 +341,7 @@ function comparePage(t) {
   const rows = c.groups.flatMap(([group, list]) => [{ group }, ...list]);
   const body = `<section class="ba-site-band"><div class="ba-site-wrap ba-site-stack" style="gap: 24px">
 <div class="ba-site-stack" style="gap: 12px"><h1 class="ba-site-title">${e(c.heading)}</h1><p class="ba-site-lead">${e(c.lead)}</p><p class="ba-site-muted site-legend">${["yes", "partly", "no"].map((v) => `<span class="site-mark site-mark--${v}"><span class="site-mark__icon">${MARKS[v]}</span>${e(v === "partly" ? c.partlyHint : c.legend[v])}</span>`).join("")}</p></div>
+<figure class="site-compare-shot">${img("fuse-box-compare", c.img, 'class="ba-site-shot" width="1400" height="875"')}<figcaption class="ba-site-muted">${e(c.caption)}</figcaption></figure>
 ${compareTable(c, rows, { caption: c.heading, id: "compare-all" })}
 <p class="ba-site-muted" style="margin: 0; max-width: 760px">${e(c.note)}</p>
 <div class="ba-site-buttons"><a class="ba-site-button ba-site-button--primary" href="${APP}/">${e(c.tryCta)} ${ARROW}</a><a class="ba-site-button" href="${t.root}demo/">${e(t.nav.demo)}</a></div>
