@@ -48,8 +48,26 @@ test("every picture has an alt text and every local file exists", () => {
   }
 });
 
+const LEGAL = ["/impressum/index.html", "/datenschutz/index.html"];
+
 test("only the made-up demo house: no addresses or tokens in the pages", () => {
-  for (const page of Object.values(html)) {
-    assert.doesNotMatch(page, /token=|apikey|@[a-z0-9-]+\.(de|com)\b/i);
+  for (const [p, page] of Object.entries(html)) {
+    assert.doesNotMatch(page, /token=|apikey/i, p);
+    // The operator's details stand only in the Impressum and the privacy notice, which the law requires.
+    if (LEGAL.includes(p)) continue;
+    assert.doesNotMatch(page, /@[a-z0-9-]+\.(de|com|app)\b|Pirnaer|Heidenau|Meißner/i, p);
+  }
+});
+
+test("Impressum and privacy notice exist, are linked from every page and use domusvox.de addresses", () => {
+  for (const p of LEGAL) assert.ok(pages.includes(p), p);
+  for (const [p, page] of Object.entries(html)) {
+    assert.match(page, /href="\/impressum\/"/, p);
+    assert.match(page, /href="\/datenschutz\/"/, p);
+  }
+  for (const p of LEGAL) {
+    for (const [, domain] of html[p].matchAll(/mailto:[^@"]+@([^"]+)"/g))
+      assert.equal(domain, "domusvox.de", p);
+    assert.match(html[p], /§ 5 Digitale-Dienste-Gesetz|Art\. 6 Abs\. 1/, p);
   }
 });

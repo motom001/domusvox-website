@@ -36,6 +36,8 @@ export const texts = {
       roadmap: "Roadmap",
       concept: "Concept",
       install: "Install",
+      legal: "Legal notice",
+      privacy: "Privacy",
     },
     home: {
       title: "DomusVox: your home at a glance",
@@ -283,6 +285,8 @@ export const texts = {
       roadmap: "Fahrplan",
       concept: "Konzept",
       install: "Installieren",
+      legal: "Impressum",
+      privacy: "Datenschutz",
     },
     home: {
       title: "DomusVox: dein Zuhause auf einen Blick",
