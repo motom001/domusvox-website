@@ -111,7 +111,7 @@ export const texts = {
           ],
           img: "doorbell",
           alt: "The Hallway View shows the picture of the front door camera",
-          demo: `${APP}/`,
+          demo: `${APP}/?demo=doorbell`,
         },
         {
           id: "plot",
@@ -170,7 +170,7 @@ export const texts = {
           "Before you leave",
           2,
           ["Open the Hallway View", "Find the open kitchen window", "See in 3D where it is"],
-          `${APP}/`,
+          `${APP}/?demo=still`,
         ],
         [
           "Which fuse is it?",
@@ -358,7 +358,7 @@ export const texts = {
           ],
           img: "doorbell",
           alt: "Der Flurblick zeigt das Bild der Kamera an der Haustür",
-          demo: `${APP}/`,
+          demo: `${APP}/?demo=doorbell`,
         },
         {
           id: "plot",
@@ -417,7 +417,7 @@ export const texts = {
           "Bevor du gehst",
           2,
           ["Flurblick öffnen", "Das offene Küchenfenster finden", "In 3D sehen, wo es ist"],
-          `${APP}/`,
+          `${APP}/?demo=still`,
         ],
         [
           "Welche Sicherung ist es?",
